@@ -117,6 +117,14 @@ message WriteSchemaRequest {
     (validate.rules).string.max_bytes = 4194304,
     (buf.validate.field).string.max_bytes = 4194304
   ]; // 4MiB
+
+  // dry_run enables dry-run mode for schema validation without actually writing
+  // the schema to the system. When true, the schema will be validated but not
+  // persisted.
+  bool dry_run = 2 [
+    (validate.rules).bool = {},
+    (buf.validate.field).bool = {}
+  ];
 }
 
 // WriteSchemaResponse is the resulting data after having written a Schema to
